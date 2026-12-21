@@ -474,6 +474,18 @@ NTSC、OLED、TFT画面のテキストスクリーンエディタでの日本語
 
 ## 以降はオリジナルのドキュメントです
 
+> **【注意事項】マルチステートメント区切り記号の違い（`;` と `:`）**  
+> 以下のオリジナル版（Tetsuya Suzuki氏）のドキュメントでは、1行に複数の文を記述する際の区切り記号に **`;`（セミコロン）** を使用しています。  
+> 一方、本リポジトリの **豊四季タイニーBASIC for Arduino STM32** では、マルチステートメントの区切り記号は **`:`（コロン）** です（`;` は `PRINT` 文の改行抑制・出力区切り専用）。  
+> そのため、下記の例を本環境で実行する場合は、`;` を `:` に読み替えて入力してください。
+>
+> ```BASIC
+> 10 FOR I=2 TO -2 STEP -1: GOSUB 100: NEXT I
+> 20 STOP
+> 100 REM Subroutine
+> 110 PRINT ABS(I): RETURN
+> ```
+
 TOYOSHIKI Tiny BASIC for Arduino
 
 The code tested in Arduino Uno R3.<br>
