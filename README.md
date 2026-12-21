@@ -155,19 +155,20 @@ RTC用バックアップ電池、SDカードモジュールも必要に応じて
 下記のリンクより直接ダウンロードして解凍、またはgitコマンドを使ってダウンロードして下さい。  
 
 * ダウンロードリンク  
-  <https://github.com/Tamakichi/ttbasic_arduino_stm32/archive/master.zip>
+  <https://github.com/KeiTakagi/ttbasic_arduino_stm32/archive/refs/heads/main.zip>  
+  （リリース版は [Releases](https://github.com/KeiTakagi/ttbasic_arduino_stm32/releases) からもダウンロードできます）
 
 * gitを使ったダウンロード(複製のダウンロード)  
 
    ```bat
-   git clone https://github.com/Tamakichi/ttbasic_arduino_stm32.git
+   git clone https://github.com/KeiTakagi/ttbasic_arduino_stm32.git
    ```
 
   Windows 10へのgitの導入は、下記の手順を参考にして下さい。  
   * [git for Windowsのインストール手順](https://tamakichi.github.io/ttbasic_arduino_stm32/install_git.html)
 
 ダウンロードした本パッケージのトップフォルダを 📁ttbasic_arduino_stm32\ とします。  
-(解凍直後の *tbasic_arduino_stm32-master* から変更して下さい)  
+(解凍直後の *ttbasic_arduino_stm32-main* から変更して下さい)  
 トップフォルダを任意の場所に配置して下さい。  
 
 #### 本パッケージの構成
