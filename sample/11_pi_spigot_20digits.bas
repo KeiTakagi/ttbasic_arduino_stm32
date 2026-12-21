@@ -1,0 +1,21 @@
+10 REM === PI SPIGOT BENCHMARK (20 DECIMAL PLACES) ===
+20 PRINT "=== PI Spigot (20 Decimals) Pure Compute ==="
+30 CLT:N=21:C=(N*10)/3+2
+40 FOR I=1 TO C:@(I)=2:NEXT I
+50 E=0
+60 FOR S=1 TO N
+70 D=0:G=C*2:B=C
+80 D=D+@(B)*10:G=G-1:@(B)=D%G:D=D/G:G=G-1:B=B-1
+90 IF B>0 D=D*B:GOTO 80
+100 @(75+S)=E+D/10:E=D%10
+110 NEXT S
+120 T=TICK():K=0
+130 PRINT "PI = ";
+140 FOR S=1 TO N
+150 P=@(75+S):K=K+P:PRINT P;
+160 IF S=1 PRINT ".";
+170 NEXT S:PRINT
+180 PRINT "Checksum (Sum=";K;"): ";
+190 IF (K=103)&(@(76)=3)&(@(96)=6) PRINT "PASS":ELSE PRINT "FAIL"
+200 PRINT "Compute Time: ";T;" ms | FREE: ";FREE();" B"
+210 END

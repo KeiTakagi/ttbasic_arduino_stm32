@@ -1,0 +1,54 @@
+10 REM === COMPREHENSIVE PRACTICAL ALGORITHMS BENCHMARK ===
+20 ? "=== Practical Benchmark & Diagnostic ==="
+30 E=0:Z=0
+100 ? "[1] Mixed ALU  (1000): ";:CLT:S=0
+110 FOR I=1 TO 1000
+120 A=(I*5+13)/3-I:B=I%7:C=(A<<2)>>1:D=(A&15)|(B^5):W=(~D)&7
+130 IF (A>0 AND B<7) OR (!0) S=S+(C&7)+W
+140 NEXT I:T1=TICK():Z=Z+T1
+150 IF S=4901 ? "PASS (";T1;" ms)":ELSE ? "FAIL (";S;")":E=E+1
+200 ? "[2] Sieve 2..99 (x25): ";:CLT
+210 FOR R=1 TO 25
+220 FOR I=0 TO 99:@(I)=1:NEXT I
+230 FOR I=2 TO 9:IF @(I)=0 GOTO 250
+240 FOR J=I*I TO 99 STEP I:@(J)=0:NEXT J
+250 NEXT I:NEXT R
+260 P=0:S=0:FOR I=2 TO 99:IF @(I)=1 P=P+1:S=S+I
+270 NEXT I:T2=TICK():Z=Z+T2
+280 IF (P=25)&(S=1060) ? "PASS (";T2;" ms)":ELSE ? "FAIL":E=E+1
+300 ? "[3] Bubble Sort  (40): ";:CLT:X=42
+310 FOR I=0 TO 39:X=(X*17+11)%100:@(I)=X:NEXT I
+320 FOR I=0 TO 38
+330 FOR J=0 TO 38-I
+340 IF @(J)>@(J+1) W=@(J):@(J)=@(J+1):@(J+1)=W
+350 NEXT J:NEXT I
+360 F=0:S=0:FOR I=0 TO 39:S=S+@(I):IF I<39 IF @(I)>@(I+1) F=1
+370 NEXT I:T3=TICK():Z=Z+T3
+375 K=(F=0)&(S=1860)&(@(0)=2)&(@(39)=96)
+380 IF K=1 ? "PASS (";T3;" ms)":ELSE ? "FAIL":E=E+1
+400 ? "[4] Mandelbrot(24x15): ";:CLT:S=0
+410 FOR Y=-7 TO 7:D=Y*8
+420 FOR X=0 TO 23:C=X*7-120:A=0:B=0:K=1
+430 IF (ABS(A)>180)|(ABS(B)>180) GOTO 470
+440 U=A*A/64:V=B*B/64:IF U+V>256 GOTO 470
+450 B=A*B/32+D:A=U-V+C:K=K+1:IF K<=16 GOTO 430
+470 S=S+K:NEXT X:NEXT Y
+480 T4=TICK():Z=Z+T4
+490 IF S=3666 ? "PASS (";T4;" ms)":ELSE ? "FAIL (";S;")":E=E+1
+500 ? "[5] GCD200 + Str/Mem : ";:CLT:S=0
+510 FOR I=1 TO 200:A=I*37+12:B=I*15+18:GOSUB "GCD":S=S+A:NEXT I
+520 POKE MEM,80,65,83,83,0:M=GETS(MEM+16,8,1,MEM)
+530 F=STRCMP(M,"PASS"):T5=TICK():Z=Z+T5
+540 IF (S=1254)&(F=1) ? "PASS (";T5;" ms)":ELSE ? "FAIL":E=E+1
+600 ? "[6] Timer (WAIT 100) : ";:CLT:WAIT 100:W0=TICK()
+610 IF (W0>=90)&(W0<=160) ? "PASS (";W0;" ms)":ELSE ? "WARN (";W0;" ms)"
+700 ? "----------------------------------------"
+710 ? "1:ALU=";T1;" 2:Sieve=";T2;" 3:Sort=";T3;" 4:Mandel=";T4;" 5:GCD=";T5
+720 P=20000/(1+Z/10)
+730 IF E=0 ? "RESULT: ALL PASS | COMPUTE: ";Z;" ms | SCORE: ";P
+740 IF E>0 ? "RESULT: FAILED (";E;")"
+750 ? "FREE: ";FREE();" B"
+760 ? "CSV,14,";T1;",";T2;",";T3;",";T4;",";T5;",";Z;",";FREE()
+770 END
+800 "GCD" IF B=0 RETURN
+810 R=A%B:A=B:B=R:GOTO "GCD"

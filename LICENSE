@@ -1,0 +1,67 @@
+豊四季タイニーBASIC for Arduino STM32 — 著作権・利用条件 (LICENSE)
+================================================================
+
+Copyright (C) 2012 Tetsuya Suzuki (TOYOSHIKI Tiny BASIC)
+Copyright (C) Tamakichi (豊四季タイニーBASIC for Arduino STM32)
+
+本リポジトリは「豊四季タイニーBASIC for Arduino STM32」をベースとしています。
+配布元（元リポジトリ）:
+  https://github.com/Tamakichi/ttbasic_arduino_stm32
+
+オリジナル版「TOYOSHIKI Tiny BASIC for Arduino」:
+  https://github.com/vintagechips/ttbasic_arduino
+
+----------------------------------------------------------------
+1. 著作権・ライセンス
+----------------------------------------------------------------
+「豊四季タイニーBASIC for Arduino STM32」の著作権は、移植・機能拡張者の
+「たま吉さん」、オリジナル版開発者の「Tetsuya Suzuki氏」にあります。
+本著作物の利用条件は、オリジナル版「豊四季タイニーBASIC」に従うものとします。
+
+オリジナル版は GPL（GNU General Public License）でライセンスされた著作物であり、
+「豊四季タイニーBASIC for Arduino STM32」もそれに従い、GPL ライセンスされた
+著作物となります。
+
+----------------------------------------------------------------
+2. 追加利用条件（元リポジトリ準拠）
+----------------------------------------------------------------
+1. 不特定多数への再配布においてはバイナリーファイルのみの配布を禁止、
+   必ずソースを添付すること
+2. 「豊四季タイニーBASIC for Arduino STM32」の明記、配布元の URL を明記する
+3. 営利目的の NAVER 等のまとめサイト（まとめ者に利益分配のあるもの）への
+   いかなる引用の禁止
+
+----------------------------------------------------------------
+3. 補足事項（オリジナル版の提示条件）
+----------------------------------------------------------------
+* TOYOSHIKI Tiny BASIC for Arduino の記載内容
+  https://github.com/vintagechips/ttbasic_arduino
+  (C)2012 Tetsuya Suzuki GNU General Public License
+
+* 「豊四季タイニーbasicリファレンスを公開」の記載内容
+  https://vintagechips.wordpress.com/2012/06/14/
+  豊四季タイニーBASICがもたらすいかなる結果にも責任を負いません。
+  著作権者の同意なしに経済的な利益を得てはいけません。
+  この条件のもとで、利用、複写、改編、再配布を認めます。
+
+----------------------------------------------------------------
+4. 同梱ライブラリ・フォント等のライセンスについて
+----------------------------------------------------------------
+`libraries/` 配下および `fontbin/` 配下に含まれるサードパーティ製ライブラリ、
+フォントデータ等については、それぞれのディレクトリ内の LICENSE / README /
+ソースコードヘッダに記載された各著作権者のライセンス条件に従います。
+
+* Adafruit_BusIO          : libraries/Adafruit_BusIO/LICENSE
+* Adafruit_GFX_Library    : libraries/Adafruit_GFX_Library/license.txt
+* Adafruit_SH1106_STM32   : libraries/Adafruit_SH1106_STM32/LICENSE.txt
+* Adafruit_SSD1306_STM32_TT: libraries/Adafruit_SSD1306_STM32_TT/license.txt
+* SD                      : libraries/SD/LICENSE.txt
+* XboxChatpad             : libraries/XboxChatpad/README.md (Copyright Kei Takagi)
+* TTVout                  : libraries/TTVout/src/TTVout.h
+* フォントデータ          : fontbin/README.txt / docs/main.html (IchigoJam 参照表記)
+
+----------------------------------------------------------------
+5. 免責事項 (Disclaimer)
+----------------------------------------------------------------
+本ソフトウェアは無保証で提供されます。著作権者および寄稿者は、本ソフトウェアの
+使用または使用不能から生じるいかなる損害・結果についても一切の責任を負いません。

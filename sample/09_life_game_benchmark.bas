@@ -1,0 +1,35 @@
+10 REM === CONWAY'S GAME OF LIFE BENCHMARK (8x8 TORUS) ===
+20 PRINT "=== Game of Life (16 Generations) ==="
+30 FOR I=0 TO 63:@(I)=0:NEXT I
+40 @(10)=1:@(19)=1:@(25)=1:@(26)=1:@(27)=1:Z=0
+50 FOR G=0 TO 16
+60 IF (G&3)=0 GOSUB 300
+70 IF G=16 GOTO 200
+80 CLT
+90 FOR Y=0 TO 7
+100 FOR X=0 TO 7
+110 P=Y*8+X:N=0
+120 FOR V=-1 TO 1
+130 FOR U=-1 TO 1
+140 IF (U!=0)|(V!=0) Q=((Y+V)&7)*8+((X+U)&7):N=N+(@(Q)&1)
+150 NEXT U:NEXT V
+160 IF (@(P)&1)=1 IF (N=2)|(N=3) @(P)=@(P)|2
+170 IF (@(P)&1)=0 IF N=3 @(P)=@(P)|2
+180 NEXT X:NEXT Y
+190 FOR I=0 TO 63:@(I)=@(I)>>1:NEXT I
+195 Z=Z+TICK():NEXT G
+200 C=0:K=0
+210 FOR I=0 TO 63:IF @(I)=1 C=C+1:K=K+I
+220 NEXT I
+230 PRINT "Glider Verify (Cells=";C;", PosSum=";K;"): ";
+240 IF (C=5)&(K=287) PRINT "PASS":ELSE PRINT "FAIL"
+250 PRINT "Compute (16 gens): ";Z;" ms (Avg: ";
+260 IF Z<3000 PRINT DMP$((Z*10)/16,1);:ELSE PRINT Z/16;
+270 PRINT " ms) | FREE: ";FREE();" B"
+280 END
+300 PRINT "--- Gen ";G;" ---"
+310 FOR Y=0 TO 7
+320 FOR X=0 TO 7
+330 IF (@(Y*8+X)&1)=1 PRINT " #";:ELSE PRINT " .";
+340 NEXT X:PRINT
+350 NEXT Y:RETURN

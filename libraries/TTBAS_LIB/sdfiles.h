@@ -1,0 +1,83 @@
+//
+// sdfiles.h
+// SDカードファイル操作クラス
+// 作成日 2017/06/04 by たま吉さん
+// 参考情報
+// - Topic: SD Timestamp read? (Read 1 time) http://forum.arduino.cc/index.php?topic=114181.0
+//
+// 修正履歴
+//  2017/07/27, flist()で列数を指定可能
+//  2018/11/16, fseek()の追加
+//  2026/10/31, STM32duino公式コア対応
+//  2026/12/19, 全体最適・脆弱性対策: USE_SD_CARD=0時の完全除外、seek(uint32_t)化、readLine安全化
+//
+
+#ifndef __sdfiles_h__
+#define __sdfiles_h__
+
+#if defined(__has_include)
+  #if __has_include("ttconfig.h")
+    #include "ttconfig.h"
+  #elif __has_include("../../ttbasic/ttconfig.h")
+    #include "../../ttbasic/ttconfig.h"
+  #endif
+#endif
+
+#include <Arduino.h>
+#include <stddef.h>
+#include <stdint.h>
+
+#ifndef SD_CS
+#define SD_CS       (PA4)   // SDカードモジュールCS
+#endif
+#define SD_PATH_LEN 64      // ディレクトリパス長
+#define SD_TEXT_LEN 255     // テキスト１行最大長さ
+
+#define SD_ERR_INIT       1    // SDカード初期化失敗
+#define SD_ERR_OPEN_FILE  2    // ファイルオープン失敗
+#define SD_ERR_READ_FILE  3    // ファイル読込失敗
+#define SD_ERR_NOT_FILE   4    // ファイルでない(ディレクトリ)
+#define SD_ERR_WRITE_FILE 5    // ファイル書込み失敗
+
+#if !defined(USE_SD_CARD) || (USE_SD_CARD == 1)
+
+#include <SD.h>
+
+class sdfiles {
+ private:
+  File tfile;
+  uint8_t cs = SD_CS;
+  bool mounted = false;
+
+ public:
+  uint8_t init(uint8_t _cs = SD_CS);                                  // 初期設定
+  bool    ensureMounted();                                            // マウント状態を維持して必要時のみSD.begin()
+  void    forceUnmount();                                             // エラー時等にマウント状態を破棄してSD.end()
+  uint8_t load(char* fname, uint8_t* ptr, uint16_t sz);               // ファイルのロード
+  uint8_t save(char* fname, uint8_t* ptr, uint16_t sz);               // ファイルのセーブ
+  uint8_t flist(char* _dir, char* wildcard = NULL, uint8_t clmnum = 2); // ファイルリスト出力
+  uint8_t mkdir(char* fname);                                         // ディレクトリの作成
+  uint8_t rmdir(char* fname);                                         // ディレクトリの削除
+  uint8_t remove(char* fname);                                        // ファイルの削除
+
+  uint8_t tmpOpen(char* tfname, uint8_t mode);                        // 一時ファイルオープン
+  uint8_t tmpClose();                                                 // 一時ファイルクローズ
+  uint8_t seek(uint32_t pos);                                         // ファイル位置のシーク
+  uint8_t puts(char* s);                                              // 文字列出力
+  int16_t read();                                                     // 1バイト読込
+  uint8_t putch(char c);                                              // 1バイト出力
+  int8_t  IsText(char* tfname);                                       // ファイルがテキストファイルかチェック
+  int16_t readLine(char* str, size_t max_len = SD_TEXT_LEN);          // 1行分読込み (-1:EOF, >=0:文字数)
+  int8_t  textOut(char* fname, int16_t sline, int16_t ln);            // テキストファイルの出力
+  uint8_t checkDir(char* fname);                                      // ディレクトリ存在チェック
+
+  // ビットマップファイルのロード
+  uint8_t loadBitmap(char* fname, uint8_t* ptr, int16_t x, int16_t y, int16_t w, int16_t h, uint8_t mode = 0);
+  uint8_t loadBitmapToGVRAM(char* fname, uint8_t* ptr, int16_t x, int16_t y,
+                            int16_t bw, int16_t bx, int16_t by, int16_t w, int16_t h,
+                            uint8_t mode = 0, uint8_t vmode = 0);
+};
+
+#endif // !defined(USE_SD_CARD) || (USE_SD_CARD == 1)
+
+#endif // __sdfiles_h__

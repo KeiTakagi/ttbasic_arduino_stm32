@@ -1,0 +1,48 @@
+# Arduino / STM32 ビルド成果物
+build/
+*.hex
+*.elf
+*.map
+*.o
+*.d
+*.eep
+*.lst
+*.sym
+*.lss
+*.bin
+*.BIN
+# リポジトリ必須の日本語フォントバイナリは除外しない
+!fontbin/*.BIN
+
+# PlatformIO / 外部ビルド環境
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# Microsoft Office 一時・ロックファイル
+~$*
+*.tmp
+
+# OS 生成ファイル
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+
+# エディタ・IDE 設定
+.vscode/
+.idea/
+*.suo
+*.user
+*.swp
+*.swo
+*~
+
+# バックアップ・ログ・ショートカット
+*.bak
+*.orig
+*.old
+*.log
+*.lnk
