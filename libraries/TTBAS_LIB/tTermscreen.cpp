@@ -172,11 +172,15 @@ void tTermscreen::INIT_DEV() {
 // キー入力チェック
 uint8_t tTermscreen::isKeyIn() {
   if (serialMode == 0) {
-    if (Serial.available())
-      return get_ch();
+    if (Serial.available()) {
+      uint8_t c = get_ch();
+      return (c == ERR) ? 0 : c;
+    }
   } else if (serialMode == 1) {
-    if (Serial1.available())
-      return get_ch();
+    if (Serial1.available()) {
+      uint8_t c = get_ch();
+      return (c == ERR) ? 0 : c;
+    }
   }
 #if TTERM_USE_CHATPAD == 1
   return ps2read();

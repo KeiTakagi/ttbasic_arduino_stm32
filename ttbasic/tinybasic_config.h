@@ -42,7 +42,7 @@
 #endif
 
 #ifndef TB_STR_VERSION
-  #define TB_STR_VERSION "V0.01"
+  #define TB_STR_VERSION "V0.02"
 #endif
 
 // ----------------------------------------------------------------------------

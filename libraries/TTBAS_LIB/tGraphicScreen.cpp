@@ -80,14 +80,84 @@ void tGraphicScreen::newLine() {
   }
 }
 
+// シリアル後続バイトのタイムアウト付き読み取り (エスケープシーケンス解析用)
+static int16_t readSerialByteTimeout(uint8_t smode, uint16_t timeout_ms) {
+  uint32_t start = millis();
+  for (;;) {
+    if (smode == 0) {
+      if (Serial.available()) return (int16_t)Serial.read();
+    } else if (smode == 1) {
+      if (Serial1.available()) return (int16_t)Serial1.read();
+    } else {
+      return -1;
+    }
+    if ((uint32_t)(millis() - start) >= timeout_ms) return -1;
+    yield();
+  }
+}
+
+// シリアル1キー変換: ANSI/VT100エスケープシーケンス (矢印・編集・Fキー等) を変換・消費し、
+// CONSOLE 0 時の特殊キー押下で先頭 0x1B (ESC) が Break 強制中断に誤爆するのを防ぐ
+static uint8_t decodeSerialInput(uint8_t smode, uint8_t first) {
+  if (first == 0x7FU) return KEY_BACKSPACE;
+  if (first != 0x1BU) return first;
+
+  int16_t c2 = readSerialByteTimeout(smode, 80);
+  if (c2 < 0 || c2 == 0x1B) return KEY_ESCAPE;
+
+  if (c2 == '[' || c2 == 'O') {
+    uint16_t num = 0;
+    bool has_sep = false;
+    for (uint8_t i = 0; i < 6U; i++) {
+      int16_t ch = readSerialByteTimeout(smode, 80);
+      if (ch < 0) return 0;
+      if (c2 == '[' && ch >= '0' && ch <= '9') {
+        if (!has_sep) num = (uint16_t)(num * 10U + (uint16_t)(ch - '0'));
+        continue;
+      }
+      if (c2 == '[' && ch == ';') {
+        has_sep = true;
+        continue;
+      }
+      if (ch >= 0x40 && ch <= 0x7E) {
+        if (!has_sep && num == 0U) {
+          switch (ch) {
+            case 'A': return KEY_UP;
+            case 'B': return KEY_DOWN;
+            case 'C': return KEY_RIGHT;
+            case 'D': return KEY_LEFT;
+            case 'H': return KEY_HOME;
+            case 'F': return KEY_END;
+            default:  return 0;
+          }
+        }
+        if (!has_sep && ch == '~') {
+          switch (num) {
+            case 1:  return KEY_HOME;
+            case 2:  return KEY_IC;
+            case 3:  return KEY_DC;
+            case 4:  return KEY_END;
+            case 5:  return KEY_PPAGE;
+            case 6:  return KEY_NPAGE;
+            default: return 0;
+          }
+        }
+        return 0;
+      }
+    }
+    return 0;
+  }
+  return 0;
+}
+
 // キー入力チェック&キーの取得(tTVscreenと同じ)
 uint8_t tGraphicScreen::isKeyIn() {
   if (serialMode == 0) {
     if (Serial.available())
-      return (uint8_t)Serial.read();
+      return decodeSerialInput(0, (uint8_t)Serial.read());
   } else if (this->serialMode == 1) {
     if (Serial1.available())
-      return (uint8_t)Serial1.read();
+      return decodeSerialInput(1, (uint8_t)Serial1.read());
   }
 #if PS2DEV == 1
   return ps2read();
@@ -102,15 +172,19 @@ uint8_t tGraphicScreen::get_ch() {
   while (1) {
     if (this->serialMode == 0) {
       if (Serial.available()) {
-        c = (uint8_t)Serial.read();
-        this->dev = 1;
-        break;
+        c = decodeSerialInput(0, (uint8_t)Serial.read());
+        if (c) {
+          this->dev = 1;
+          break;
+        }
       }
     } else if (this->serialMode == 1) {
       if (Serial1.available()) {
-        c = (uint8_t)Serial1.read();
-        this->dev = 2;
-        break;
+        c = decodeSerialInput(1, (uint8_t)Serial1.read());
+        if (c) {
+          this->dev = 2;
+          break;
+        }
       }
     }
 #if PS2DEV == 1

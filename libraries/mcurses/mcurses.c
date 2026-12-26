@@ -616,7 +616,7 @@ getch (void) {
           ch = KEY_BACKSPACE;                                                   // map it to '\b'
     } else if (ch == '\033') {                                                  // ESCAPE
         if (FunctionPointer_getchar_timeout != 0) {
-            ch = mcurses_phyio_getc_esc_timeout (20);
+            ch = mcurses_phyio_getc_esc_timeout (80);
             if (ch == ERR) {
                 return KEY_ESCAPE;                                              // 単独ESC押下（タイムアウト）
             }
@@ -631,7 +631,7 @@ getch (void) {
         } else if (ch == '[') {
             for (idx = 0; idx < 3; idx++) {
                 if (FunctionPointer_getchar_timeout != 0) {
-                    ch = mcurses_phyio_getc_esc_timeout (20);
+                    ch = mcurses_phyio_getc_esc_timeout (80);
                     if (ch == ERR) {
                         return ERR;
                     }
@@ -658,6 +658,23 @@ getch (void) {
 
             if (idx == MAX_KEYS)  {
                 ch = ERR;
+            }
+        } else if (ch == 'O') {                                                 // VT100 SS3 sequence (ESC O A..D / P..S)
+            if (FunctionPointer_getchar_timeout != 0) {
+                ch = mcurses_phyio_getc_esc_timeout (80);
+            } else {
+                while ((ch = mcurses_phyio_getc ()) == ERR) {
+                    ;
+                }
+            }
+            switch (ch) {
+                case 'A': ch = KEY_UP;    break;
+                case 'B': ch = KEY_DOWN;  break;
+                case 'C': ch = KEY_RIGHT; break;
+                case 'D': ch = KEY_LEFT;  break;
+                case 'H': ch = KEY_HOME;  break;
+                case 'F': ch = KEY_END;   break;
+                default:  ch = ERR;       break;
             }
         }  else  {
             ch = ERR;

@@ -162,7 +162,7 @@ void                     endwin (void);                                      // 
 #define KEY_F1                  0x0c                                                // Function key F1
 #define KEY_F2                  0x04
 #define KEY_F3                  0x0e
-#define KEY_F4                  0x03
+#define KEY_F4                  0x1a
 #define KEY_F5                  0x12
 #define KEY_F6                  0x13
 #define KEY_F7                  0x14

@@ -41,7 +41,7 @@ Arduino IDE 2.x / 1.8.x、および最新の ARM GCC ツールチェーン環境
   * [manual.pdf](./manual.pdf)（リファレンスマニュアル）
   * [TinyBASIC早見表.pdf](./TinyBASIC早見表.pdf)（チートシート）
   * [keyword.pdf](./keyword.pdf)（キーワード一覧）
-* [サンプル＆ベンチマーク集 (sample/README.md)](./sample/README.md)（全27本）
+* [サンプル＆ベンチマーク集 (sample/README.md)](./sample/README.md)（全37本）
 * [Xbox Chatpad ライブラリ説明書 (libraries/XboxChatpad/README.md)](./libraries/XboxChatpad/README.md)（キーリピート対応）
 
 ### システム構成
@@ -177,7 +177,7 @@ RTC用バックアップ電池、SDカードモジュールも必要に応じて
 　📁docs\  ・・・・・・・・・・・・ドキュメント類 (HTML版)  
 　📁fontbin\  ・・・・・・・・・・・日本語フォント類  
 　📁libraries\   ・・・・・・・・・・・ スケッチ用ライブラリ (`TTBAS_LIB`, `XboxChatpad` 等)  
-　📁sample\   ・・・・・・・・・・・・サンプル＆ベンチマークプログラム集 (全27本)  
+　📁sample\   ・・・・・・・・・・・・サンプル＆ベンチマークプログラム集 (全37本)  
 　📁ttbasic\  ・・・・・・・・・・・ スケッチ本体 (`ttbasic.ino`, `ttconfig.h`, `tinybasic.cpp`, `tb_platform_stm32.cpp` 等)  
 　📄manual.pdf  ・・・・・・・・・・ リファレンスマニュアル (PDF版)  
 　📄TinyBASIC早見表.pdf  ・・・・・・ チートシート (PDF版)  
@@ -375,7 +375,7 @@ Arduino IDEの環境設定の **スケッチブックの保存場所** に 📁t
 * **一部コマンドの整理**:  
   旧版にあった `FCOPY` / `RENAME` は新コアでは廃止されています（全211キーワード）。
 * **サンプル＆ベンチマーク集 (`sample/`) の拡充**:  
-  動作チェック・エンジン速度ベンチマーク・数理デモ・TFT ILI9341 カラーデモ2種（マンデルブロー表示時間／カラー描画速度）・グラフィックゲーム・パズル・MML音楽・RTC時計・STAR TREK・マニュアル統合サンプルの **全27本（`01`〜`26` ＋ `99`）** をカテゴリー別に整理して収録しました（詳細は [sample/README.md](./sample/README.md) を参照）。
+  動作チェック・エンジン速度ベンチマーク・数理デモ・TFT ILI9341 カラーデモ2種（マンデルブロー表示時間／カラー描画速度）・グラフィックゲーム・パズル・MML音楽・RTC時計・STAR TREK・マニュアル統合サンプルの **全37本（`01`〜`36` ＋ `99`）** をカテゴリー別に整理して収録しました（詳細は [sample/README.md](./sample/README.md) を参照）。
 
 #### スケッチの書込み
 
